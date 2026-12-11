@@ -1,0 +1,119 @@
+date_id,month_index,date,year,month,month_name,month_short,quarter,season,period
+201701,1,2017-01-01,2017,1,Enero,Ene,T1,Temporada alta,Pre-pandemia
+201702,2,2017-02-01,2017,2,Febrero,Feb,T1,Temporada alta,Pre-pandemia
+201703,3,2017-03-01,2017,3,Marzo,Mar,T1,Temporada alta,Pre-pandemia
+201704,4,2017-04-01,2017,4,Abril,Abr,T2,Temporada alta,Pre-pandemia
+201705,5,2017-05-01,2017,5,Mayo,May,T2,Temporada verde,Pre-pandemia
+201706,6,2017-06-01,2017,6,Junio,Jun,T2,Temporada verde,Pre-pandemia
+201707,7,2017-07-01,2017,7,Julio,Jul,T3,Temporada verde,Pre-pandemia
+201708,8,2017-08-01,2017,8,Agosto,Ago,T3,Temporada verde,Pre-pandemia
+201709,9,2017-09-01,2017,9,Setiembre,Set,T3,Temporada verde,Pre-pandemia
+201710,10,2017-10-01,2017,10,Octubre,Oct,T4,Temporada verde,Pre-pandemia
+201711,11,2017-11-01,2017,11,Noviembre,Nov,T4,Temporada verde,Pre-pandemia
+201712,12,2017-12-01,2017,12,Diciembre,Dic,T4,Temporada alta,Pre-pandemia
+201801,13,2018-01-01,2018,1,Enero,Ene,T1,Temporada alta,Pre-pandemia
+201802,14,2018-02-01,2018,2,Febrero,Feb,T1,Temporada alta,Pre-pandemia
+201803,15,2018-03-01,2018,3,Marzo,Mar,T1,Temporada alta,Pre-pandemia
+201804,16,2018-04-01,2018,4,Abril,Abr,T2,Temporada alta,Pre-pandemia
+201805,17,2018-05-01,2018,5,Mayo,May,T2,Temporada verde,Pre-pandemia
+201806,18,2018-06-01,2018,6,Junio,Jun,T2,Temporada verde,Pre-pandemia
+201807,19,2018-07-01,2018,7,Julio,Jul,T3,Temporada verde,Pre-pandemia
+201808,20,2018-08-01,2018,8,Agosto,Ago,T3,Temporada verde,Pre-pandemia
+201809,21,2018-09-01,2018,9,Setiembre,Set,T3,Temporada verde,Pre-pandemia
+201810,22,2018-10-01,2018,10,Octubre,Oct,T4,Temporada verde,Pre-pandemia
+201811,23,2018-11-01,2018,11,Noviembre,Nov,T4,Temporada verde,Pre-pandemia
+201812,24,2018-12-01,2018,12,Diciembre,Dic,T4,Temporada alta,Pre-pandemia
+201901,25,2019-01-01,2019,1,Enero,Ene,T1,Temporada alta,Pre-pandemia
+201902,26,2019-02-01,2019,2,Febrero,Feb,T1,Temporada alta,Pre-pandemia
+201903,27,2019-03-01,2019,3,Marzo,Mar,T1,Temporada alta,Pre-pandemia
+201904,28,2019-04-01,2019,4,Abril,Abr,T2,Temporada alta,Pre-pandemia
+201905,29,2019-05-01,2019,5,Mayo,May,T2,Temporada verde,Pre-pandemia
+201906,30,2019-06-01,2019,6,Junio,Jun,T2,Temporada verde,Pre-pandemia
+201907,31,2019-07-01,2019,7,Julio,Jul,T3,Temporada verde,Pre-pandemia
+201908,32,2019-08-01,2019,8,Agosto,Ago,T3,Temporada verde,Pre-pandemia
+201909,33,2019-09-01,2019,9,Setiembre,Set,T3,Temporada verde,Pre-pandemia
+201910,34,2019-10-01,2019,10,Octubre,Oct,T4,Temporada verde,Pre-pandemia
+201911,35,2019-11-01,2019,11,Noviembre,Nov,T4,Temporada verde,Pre-pandemia
+201912,36,2019-12-01,2019,12,Diciembre,Dic,T4,Temporada alta,Pre-pandemia
+202001,37,2020-01-01,2020,1,Enero,Ene,T1,Temporada alta,Pre-pandemia
+202002,38,2020-02-01,2020,2,Febrero,Feb,T1,Temporada alta,Pre-pandemia
+202003,39,2020-03-01,2020,3,Marzo,Mar,T1,Temporada alta,Pre-pandemia
+202004,40,2020-04-01,2020,4,Abril,Abr,T2,Temporada alta,Pandemia (abr 2020 - dic 2021)
+202005,41,2020-05-01,2020,5,Mayo,May,T2,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202006,42,2020-06-01,2020,6,Junio,Jun,T2,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202007,43,2020-07-01,2020,7,Julio,Jul,T3,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202008,44,2020-08-01,2020,8,Agosto,Ago,T3,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202009,45,2020-09-01,2020,9,Setiembre,Set,T3,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202010,46,2020-10-01,2020,10,Octubre,Oct,T4,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202011,47,2020-11-01,2020,11,Noviembre,Nov,T4,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202012,48,2020-12-01,2020,12,Diciembre,Dic,T4,Temporada alta,Pandemia (abr 2020 - dic 2021)
+202101,49,2021-01-01,2021,1,Enero,Ene,T1,Temporada alta,Pandemia (abr 2020 - dic 2021)
+202102,50,2021-02-01,2021,2,Febrero,Feb,T1,Temporada alta,Pandemia (abr 2020 - dic 2021)
+202103,51,2021-03-01,2021,3,Marzo,Mar,T1,Temporada alta,Pandemia (abr 2020 - dic 2021)
+202104,52,2021-04-01,2021,4,Abril,Abr,T2,Temporada alta,Pandemia (abr 2020 - dic 2021)
+202105,53,2021-05-01,2021,5,Mayo,May,T2,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202106,54,2021-06-01,2021,6,Junio,Jun,T2,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202107,55,2021-07-01,2021,7,Julio,Jul,T3,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202108,56,2021-08-01,2021,8,Agosto,Ago,T3,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202109,57,2021-09-01,2021,9,Setiembre,Set,T3,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202110,58,2021-10-01,2021,10,Octubre,Oct,T4,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202111,59,2021-11-01,2021,11,Noviembre,Nov,T4,Temporada verde,Pandemia (abr 2020 - dic 2021)
+202112,60,2021-12-01,2021,12,Diciembre,Dic,T4,Temporada alta,Pandemia (abr 2020 - dic 2021)
+202201,61,2022-01-01,2022,1,Enero,Ene,T1,Temporada alta,Recuperación
+202202,62,2022-02-01,2022,2,Febrero,Feb,T1,Temporada alta,Recuperación
+202203,63,2022-03-01,2022,3,Marzo,Mar,T1,Temporada alta,Recuperación
+202204,64,2022-04-01,2022,4,Abril,Abr,T2,Temporada alta,Recuperación
+202205,65,2022-05-01,2022,5,Mayo,May,T2,Temporada verde,Recuperación
+202206,66,2022-06-01,2022,6,Junio,Jun,T2,Temporada verde,Recuperación
+202207,67,2022-07-01,2022,7,Julio,Jul,T3,Temporada verde,Recuperación
+202208,68,2022-08-01,2022,8,Agosto,Ago,T3,Temporada verde,Recuperación
+202209,69,2022-09-01,2022,9,Setiembre,Set,T3,Temporada verde,Recuperación
+202210,70,2022-10-01,2022,10,Octubre,Oct,T4,Temporada verde,Recuperación
+202211,71,2022-11-01,2022,11,Noviembre,Nov,T4,Temporada verde,Recuperación
+202212,72,2022-12-01,2022,12,Diciembre,Dic,T4,Temporada alta,Recuperación
+202301,73,2023-01-01,2023,1,Enero,Ene,T1,Temporada alta,Recuperación
+202302,74,2023-02-01,2023,2,Febrero,Feb,T1,Temporada alta,Recuperación
+202303,75,2023-03-01,2023,3,Marzo,Mar,T1,Temporada alta,Recuperación
+202304,76,2023-04-01,2023,4,Abril,Abr,T2,Temporada alta,Recuperación
+202305,77,2023-05-01,2023,5,Mayo,May,T2,Temporada verde,Recuperación
+202306,78,2023-06-01,2023,6,Junio,Jun,T2,Temporada verde,Recuperación
+202307,79,2023-07-01,2023,7,Julio,Jul,T3,Temporada verde,Recuperación
+202308,80,2023-08-01,2023,8,Agosto,Ago,T3,Temporada verde,Recuperación
+202309,81,2023-09-01,2023,9,Setiembre,Set,T3,Temporada verde,Recuperación
+202310,82,2023-10-01,2023,10,Octubre,Oct,T4,Temporada verde,Recuperación
+202311,83,2023-11-01,2023,11,Noviembre,Nov,T4,Temporada verde,Recuperación
+202312,84,2023-12-01,2023,12,Diciembre,Dic,T4,Temporada alta,Recuperación
+202401,85,2024-01-01,2024,1,Enero,Ene,T1,Temporada alta,Recuperación
+202402,86,2024-02-01,2024,2,Febrero,Feb,T1,Temporada alta,Recuperación
+202403,87,2024-03-01,2024,3,Marzo,Mar,T1,Temporada alta,Recuperación
+202404,88,2024-04-01,2024,4,Abril,Abr,T2,Temporada alta,Recuperación
+202405,89,2024-05-01,2024,5,Mayo,May,T2,Temporada verde,Recuperación
+202406,90,2024-06-01,2024,6,Junio,Jun,T2,Temporada verde,Recuperación
+202407,91,2024-07-01,2024,7,Julio,Jul,T3,Temporada verde,Recuperación
+202408,92,2024-08-01,2024,8,Agosto,Ago,T3,Temporada verde,Recuperación
+202409,93,2024-09-01,2024,9,Setiembre,Set,T3,Temporada verde,Recuperación
+202410,94,2024-10-01,2024,10,Octubre,Oct,T4,Temporada verde,Recuperación
+202411,95,2024-11-01,2024,11,Noviembre,Nov,T4,Temporada verde,Recuperación
+202412,96,2024-12-01,2024,12,Diciembre,Dic,T4,Temporada alta,Recuperación
+202501,97,2025-01-01,2025,1,Enero,Ene,T1,Temporada alta,Recuperación
+202502,98,2025-02-01,2025,2,Febrero,Feb,T1,Temporada alta,Recuperación
+202503,99,2025-03-01,2025,3,Marzo,Mar,T1,Temporada alta,Recuperación
+202504,100,2025-04-01,2025,4,Abril,Abr,T2,Temporada alta,Recuperación
+202505,101,2025-05-01,2025,5,Mayo,May,T2,Temporada verde,Recuperación
+202506,102,2025-06-01,2025,6,Junio,Jun,T2,Temporada verde,Recuperación
+202507,103,2025-07-01,2025,7,Julio,Jul,T3,Temporada verde,Recuperación
+202508,104,2025-08-01,2025,8,Agosto,Ago,T3,Temporada verde,Recuperación
+202509,105,2025-09-01,2025,9,Setiembre,Set,T3,Temporada verde,Recuperación
+202510,106,2025-10-01,2025,10,Octubre,Oct,T4,Temporada verde,Recuperación
+202511,107,2025-11-01,2025,11,Noviembre,Nov,T4,Temporada verde,Recuperación
+202512,108,2025-12-01,2025,12,Diciembre,Dic,T4,Temporada alta,Recuperación
+202601,109,2026-01-01,2026,1,Enero,Ene,T1,Temporada alta,Recuperación
+202602,110,2026-02-01,2026,2,Febrero,Feb,T1,Temporada alta,Recuperación
+202603,111,2026-03-01,2026,3,Marzo,Mar,T1,Temporada alta,Recuperación
+202604,112,2026-04-01,2026,4,Abril,Abr,T2,Temporada alta,Recuperación
+202605,113,2026-05-01,2026,5,Mayo,May,T2,Temporada verde,Recuperación
+202606,114,2026-06-01,2026,6,Junio,Jun,T2,Temporada verde,Recuperación
+202607,115,2026-07-01,2026,7,Julio,Jul,T3,Temporada verde,Recuperación
+202608,116,2026-08-01,2026,8,Agosto,Ago,T3,Temporada verde,Recuperación
+202609,117,2026-09-01,2026,9,Setiembre,Set,T3,Temporada verde,Recuperación
+202610,118,2026-10-01,2026,10,Octubre,Oct,T4,Temporada verde,Recuperación

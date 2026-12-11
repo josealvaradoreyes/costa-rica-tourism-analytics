@@ -1,0 +1,75 @@
+country_id,country_key,country_es,country_en,iso3,is_residual_group,region_es,region_en,region_sort
+1,CANADA,Canadá,Canada,CAN,0,América del Norte,North America,1
+2,ESTADOS UNIDOS,Estados Unidos,United States,USA,0,América del Norte,North America,1
+3,MEXICO,México,Mexico,MEX,0,América del Norte,North America,1
+4,BELICE,Belice,Belize,BLZ,0,América Central,Central America,2
+5,EL SALVADOR,El Salvador,El Salvador,SLV,0,América Central,Central America,2
+6,GUATEMALA,Guatemala,Guatemala,GTM,0,América Central,Central America,2
+7,HONDURAS,Honduras,Honduras,HND,0,América Central,Central America,2
+8,NICARAGUA,Nicaragua,Nicaragua,NIC,0,América Central,Central America,2
+9,PANAMA,Panamá,Panama,PAN,0,América Central,Central America,2
+10,ARGENTINA,Argentina,Argentina,ARG,0,América del Sur,South America,3
+11,BOLIVIA,Bolivia,Bolivia,BOL,0,América del Sur,South America,3
+12,BRASIL,Brasil,Brazil,BRA,0,América del Sur,South America,3
+13,CHILE,Chile,Chile,CHL,0,América del Sur,South America,3
+14,COLOMBIA,Colombia,Colombia,COL,0,América del Sur,South America,3
+15,ECUADOR,Ecuador,Ecuador,ECU,0,América del Sur,South America,3
+16,GUYANA,Guyana,Guyana,GUY,0,América del Sur,South America,3
+17,GUYANA FRANCESA,Guayana Francesa,French Guiana,GUF,0,América del Sur,South America,3
+18,PARAGUAY,Paraguay,Paraguay,PRY,0,América del Sur,South America,3
+19,PERU,Perú,Peru,PER,0,América del Sur,South America,3
+20,SURINAM,Surinam,Suriname,SUR,0,América del Sur,South America,3
+21,URUGUAY,Uruguay,Uruguay,URY,0,América del Sur,South America,3
+22,VENEZUELA,Venezuela,Venezuela,VEN,0,América del Sur,South America,3
+23,BAHAMAS,Bahamas,Bahamas,BHS,0,Caribe,Caribbean,4
+24,BERMUDA,Bermudas,Bermuda,BMU,0,Caribe,Caribbean,4
+25,CUBA,Cuba,Cuba,CUB,0,Caribe,Caribbean,4
+26,HAITI,Haití,Haiti,HTI,0,Caribe,Caribbean,4
+27,JAMAICA,Jamaica,Jamaica,JAM,0,Caribe,Caribbean,4
+28,PUERTO RICO,Puerto Rico,Puerto Rico,PRI,0,Caribe,Caribbean,4
+29,REPUBLICA DOMINICANA,República Dominicana,Dominican Republic,DOM,0,Caribe,Caribbean,4
+30,TRINIDAD Y TOBAGO,Trinidad y Tobago,Trinidad and Tobago,TTO,0,Caribe,Caribbean,4
+31,OTROS CARIBE,Otros Caribe,Other Caribbean,,1,Caribe,Caribbean,4
+32,ALEMANIA,Alemania,Germany,DEU,0,Europa,Europe,5
+33,AUSTRIA,Austria,Austria,AUT,0,Europa,Europe,5
+34,BELGICA,Bélgica,Belgium,BEL,0,Europa,Europe,5
+35,DINAMARCA,Dinamarca,Denmark,DNK,0,Europa,Europe,5
+36,ESLOVAQUIA,Eslovaquia,Slovakia,SVK,0,Europa,Europe,5
+37,ESPANA,España,Spain,ESP,0,Europa,Europe,5
+38,FINLANDIA,Finlandia,Finland,FIN,0,Europa,Europe,5
+39,FRANCIA,Francia,France,FRA,0,Europa,Europe,5
+40,HUNGRIA,Hungría,Hungary,HUN,0,Europa,Europe,5
+41,IRLANDA,Irlanda,Ireland,IRL,0,Europa,Europe,5
+42,ISRAEL,Israel,Israel,ISR,0,Europa,Europe,5
+43,ITALIA,Italia,Italy,ITA,0,Europa,Europe,5
+44,NORUEGA,Noruega,Norway,NOR,0,Europa,Europe,5
+45,PAISES BAJOS,Países Bajos,Netherlands,NLD,0,Europa,Europe,5
+46,POLONIA,Polonia,Poland,POL,0,Europa,Europe,5
+47,PORTUGAL,Portugal,Portugal,PRT,0,Europa,Europe,5
+48,REINO UNIDO,Reino Unido,United Kingdom,GBR,0,Europa,Europe,5
+49,REPUBLICA CHECA,República Checa,Czechia,CZE,0,Europa,Europe,5
+50,RUMANIA,Rumania,Romania,ROU,0,Europa,Europe,5
+51,RUSIA,Rusia,Russia,RUS,0,Europa,Europe,5
+52,SUECIA,Suecia,Sweden,SWE,0,Europa,Europe,5
+53,SUIZA,Suiza,Switzerland,CHE,0,Europa,Europe,5
+54,OTROS EUROPA,Otros Europa,Other Europe,,1,Europa,Europe,5
+55,CHINA,China,China,CHN,0,Asia y el Pacífico,Asia & Pacific,6
+56,FILIPINAS,Filipinas,Philippines,PHL,0,Asia y el Pacífico,Asia & Pacific,6
+57,INDIA,India,India,IND,0,Asia y el Pacífico,Asia & Pacific,6
+58,JAPON,Japón,Japan,JPN,0,Asia y el Pacífico,Asia & Pacific,6
+59,REP. DE COREA (SUR),Corea del Sur,South Korea,KOR,0,Asia y el Pacífico,Asia & Pacific,6
+60,REP. DEM. POP. COREA (NORTE),Corea del Norte,North Korea,PRK,0,Asia y el Pacífico,Asia & Pacific,6
+61,TAIWAN,Taiwán,Taiwan,TWN,0,Asia y el Pacífico,Asia & Pacific,6
+62,AUSTRALIA,Australia,Australia,AUS,0,Asia y el Pacífico,Asia & Pacific,6
+63,NUEVA ZELANDA,Nueva Zelanda,New Zealand,NZL,0,Asia y el Pacífico,Asia & Pacific,6
+64,OTROS ASIA Y EL PACIFICO,Otros Asia y el Pacífico,Other Asia & Pacific,,1,Asia y el Pacífico,Asia & Pacific,6
+65,MARRUECOS,Marruecos,Morocco,MAR,0,África,Africa,7
+66,NIGERIA,Nigeria,Nigeria,NGA,0,África,Africa,7
+67,SUDAFRICA,Sudáfrica,South Africa,ZAF,0,África,Africa,7
+68,OTROS AFRICA,Otros África,Other Africa,,1,África,Africa,7
+69,ARABIA SAUDITA,Arabia Saudita,Saudi Arabia,SAU,0,Oriente Medio,Middle East,8
+70,EGIPTO,Egipto,Egypt,EGY,0,Oriente Medio,Middle East,8
+71,EMIRATOS ARABES UNIDOS,Emiratos Árabes Unidos,United Arab Emirates,ARE,0,Oriente Medio,Middle East,8
+72,JORDANIA,Jordania,Jordan,JOR,0,Oriente Medio,Middle East,8
+73,LIBANO,Líbano,Lebanon,LBN,0,Oriente Medio,Middle East,8
+74,OTROS ORIENTE MEDIO,Otros Oriente Medio,Other Middle East,,1,Oriente Medio,Middle East,8

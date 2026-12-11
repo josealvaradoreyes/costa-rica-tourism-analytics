@@ -1,0 +1,6 @@
+entry_point_id,entry_point_code,entry_point_name,mode,province,sort_order
+1,SJO,Aeropuerto Juan Santamaría (SJO),Aérea,Alajuela,1
+2,LIR,Aeropuerto Daniel Oduber (LIR),Aérea,Guanacaste,2
+3,OTHER_AIR,"Otros aeropuertos (Tobías Bolaños, Limón)",Aérea,San José / Limón,3
+4,LAND,Fronteras terrestres y fluviales,Terrestre,Varias,4
+5,SEA,Puertos marítimos,Marítima,Varias,5
