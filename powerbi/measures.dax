@@ -1,0 +1,113 @@
+// =====================================================================
+//  Costa Rica Tourism Analytics | DAX measures
+//  Create a table named _Measures (Home > Enter data > one empty column, then delete
+//  the column) and add each measure below to it (Modeling > New measure).
+//  The date table is monthly, so the measures use the year/month columns and
+//  dim_date[month_index] instead of the built-in time-intelligence functions.
+// =====================================================================
+
+Arrivals =
+SUM ( fact_arrivals[arrivals] )
+
+
+// Same months of the previous year (like-for-like: when 2026 has Jan-Oct, compares to Jan-Oct 2025)
+Arrivals PY =
+VAR _years  = VALUES ( dim_date[year] )
+VAR _months = VALUES ( dim_date[month] )
+RETURN
+    CALCULATE (
+        [Arrivals],
+        REMOVEFILTERS ( dim_date ),
+        TREATAS ( SELECTCOLUMNS ( _years, "y", dim_date[year] - 1 ), dim_date[year] ),
+        TREATAS ( _months, dim_date[month] )
+    )
+
+
+YoY % =
+DIVIDE ( [Arrivals] - [Arrivals PY], [Arrivals PY] )
+
+
+// Same months of 2019, the last year before the pandemic
+Arrivals 2019 =
+VAR _months = VALUES ( dim_date[month] )
+RETURN
+    CALCULATE (
+        [Arrivals],
+        REMOVEFILTERS ( dim_date ),
+        dim_date[year] = 2019,
+        TREATAS ( _months, dim_date[month] )
+    )
+
+
+Recovery vs 2019 % =
+DIVIDE ( [Arrivals], [Arrivals 2019] )
+
+
+// Rolling 12 months ending at the last month in context
+Arrivals R12M =
+VAR _last = MAX ( dim_date[month_index] )
+RETURN
+    CALCULATE (
+        [Arrivals],
+        REMOVEFILTERS ( dim_date ),
+        dim_date[month_index] > _last - 12,
+        dim_date[month_index] <= _last
+    )
+
+
+Share of Total % =
+DIVIDE (
+    [Arrivals],
+    CALCULATE ( [Arrivals], REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_entry_point ) )
+)
+
+
+Share within Region % =
+DIVIDE (
+    [Arrivals],
+    CALCULATE ( [Arrivals], REMOVEFILTERS ( dim_country ), VALUES ( dim_country[region_es] ) )
+)
+
+
+Air Arrivals =
+CALCULATE ( [Arrivals], dim_entry_point[mode] = "Aérea" )
+
+
+Land Arrivals =
+CALCULATE ( [Arrivals], dim_entry_point[mode] = "Terrestre" )
+
+
+LIR Share % =
+DIVIDE (
+    CALCULATE ( [Arrivals], dim_entry_point[entry_point_code] = "LIR" ),
+    CALCULATE ( [Arrivals], REMOVEFILTERS ( dim_entry_point ) )
+)
+
+
+High Season Share % =
+DIVIDE (
+    CALCULATE ( [Arrivals], dim_date[season] = "Temporada alta" ),
+    CALCULATE ( [Arrivals], REMOVEFILTERS ( dim_date[season] ) )
+)
+
+
+// Average arrivals of a calendar month across the selected years, indexed to 100
+Seasonality Index =
+VAR _monthAvg =
+    AVERAGEX ( VALUES ( dim_date[year] ), [Arrivals] )
+VAR _allMonthsAvg =
+    CALCULATE (
+        AVERAGEX ( SUMMARIZE ( dim_date, dim_date[year], dim_date[month] ), [Arrivals] ),
+        REMOVEFILTERS ( dim_date[month], dim_date[month_name], dim_date[month_short] )
+    )
+RETURN
+    DIVIDE ( _monthAvg, _allMonthsAvg ) * 100
+
+
+// Text for card subtitles, e.g. "Datos hasta octubre 2026"
+Data Through =
+VAR _lastIdx = CALCULATE ( MAX ( dim_date[month_index] ), REMOVEFILTERS ( dim_date ) )
+VAR _name    = LOOKUPVALUE ( dim_date[month_name], dim_date[month_index], _lastIdx )
+VAR _year    = LOOKUPVALUE ( dim_date[year], dim_date[month_index], _lastIdx )
+RETURN
+    "Datos hasta " & LOWER ( _name ) & " " & _year
