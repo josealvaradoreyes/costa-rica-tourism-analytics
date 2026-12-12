@@ -1,0 +1,95 @@
+table dim_country
+	lineageTag: 1c743d0e-aad9-4c79-8201-91f3e4e24373
+
+	column country_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d565c300-bedd-43ac-a099-1cf23a435ff4
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_key
+		dataType: string
+		isHidden
+		lineageTag: 9649861c-8c0f-480f-9b19-4ecb866a7dc3
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_es
+		dataType: string
+		lineageTag: cbba3fef-a38f-4ac5-8d5b-a38aae8023c5
+		summarizeBy: none
+		sourceColumn: country_es
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_en
+		dataType: string
+		lineageTag: f337e6c6-7ed0-4d06-b40c-cb16c88792eb
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso3
+		dataType: string
+		lineageTag: 672d02fe-006e-4012-8068-4f417b5d67ce
+		summarizeBy: none
+		sourceColumn: iso3
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_residual_group
+		dataType: int64
+		formatString: 0
+		lineageTag: bbcae6e6-1f03-47e4-8408-8a05aafa02aa
+		summarizeBy: none
+		sourceColumn: is_residual_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_es
+		dataType: string
+		lineageTag: 1b44b0fb-171e-4ab0-b5d3-243724ac846b
+		summarizeBy: none
+		sourceColumn: region_es
+		sortByColumn: region_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_en
+		dataType: string
+		lineageTag: 3a6f1f1d-00d7-479d-bd76-47e05dce6161
+		summarizeBy: none
+		sourceColumn: region_en
+		sortByColumn: region_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a0036800-cbd2-46a9-bbc8-92ad2cb88d83
+		summarizeBy: none
+		sourceColumn: region_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_country.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"country_id", Int64.Type}, {"country_key", type text}, {"country_es", type text}, {"country_en", type text}, {"iso3", type text}, {"is_residual_group", Int64.Type}, {"region_es", type text}, {"region_en", type text}, {"region_sort", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

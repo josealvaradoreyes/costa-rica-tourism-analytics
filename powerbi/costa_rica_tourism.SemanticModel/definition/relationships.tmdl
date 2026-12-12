@@ -1,0 +1,12 @@
+relationship 99fb0dd2-48db-457a-bbda-2ad843455f70
+	fromColumn: fact_arrivals.date_id
+	toColumn: dim_date.date_id
+
+relationship cedba75a-953c-42f4-97fb-d91416a5fe85
+	fromColumn: fact_arrivals.country_id
+	toColumn: dim_country.country_id
+
+relationship 96b5e2e0-a56f-48df-9cde-853f87c23f80
+	fromColumn: fact_arrivals.entry_point_id
+	toColumn: dim_entry_point.entry_point_id
+

@@ -1,0 +1,67 @@
+table dim_entry_point
+	lineageTag: 0fd73e0d-d59f-4518-a372-41205b633b3c
+
+	column entry_point_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f0d777e8-bd6c-4fbd-be93-1f583bf028f9
+		summarizeBy: none
+		sourceColumn: entry_point_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column entry_point_code
+		dataType: string
+		lineageTag: e23d61ac-44eb-4948-bcd6-70b17164e918
+		summarizeBy: none
+		sourceColumn: entry_point_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column entry_point_name
+		dataType: string
+		lineageTag: 48c1ee64-4f21-4155-a7e8-4ebff1ca4076
+		summarizeBy: none
+		sourceColumn: entry_point_name
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode
+		dataType: string
+		lineageTag: 5e97a846-52aa-4c07-a771-d5e9bac0cfa2
+		summarizeBy: none
+		sourceColumn: mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column province
+		dataType: string
+		lineageTag: 04506b4e-0b32-4b25-aee0-21571ce57564
+		summarizeBy: none
+		sourceColumn: province
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e5418cd7-2c59-46c1-bf53-ee0b7981a9fd
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_entry_point = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_entry_point.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"entry_point_id", Int64.Type}, {"entry_point_code", type text}, {"entry_point_name", type text}, {"mode", type text}, {"province", type text}, {"sort_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

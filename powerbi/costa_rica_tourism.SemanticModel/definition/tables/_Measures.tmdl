@@ -1,0 +1,132 @@
+table _Measures
+	lineageTag: 23ddc5ac-da79-4aac-8540-402d3257fa52
+
+	measure Arrivals = SUM ( fact_arrivals[arrivals] )
+		formatString: #,0
+		lineageTag: 5657f532-ab49-4198-84b1-591073f1fb81
+
+	measure 'Arrivals PY' =
+			VAR _years  = VALUES ( dim_date[year] )
+			VAR _months = VALUES ( dim_date[month] )
+			RETURN
+			    CALCULATE (
+			        [Arrivals],
+			        REMOVEFILTERS ( dim_date ),
+			        TREATAS ( SELECTCOLUMNS ( _years, "y", dim_date[year] - 1 ), dim_date[year] ),
+			        TREATAS ( _months, dim_date[month] )
+			    )
+		formatString: #,0
+		lineageTag: 97b1f478-4d46-4903-bce1-986e61dfefe8
+
+	measure 'YoY %' = DIVIDE ( [Arrivals] - [Arrivals PY], [Arrivals PY] )
+		formatString: 0.0%
+		lineageTag: 59c5f591-f804-4d2b-a5d6-1dda3c79d7f7
+
+	measure 'Arrivals 2019' =
+			VAR _months = VALUES ( dim_date[month] )
+			RETURN
+			    CALCULATE (
+			        [Arrivals],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[year] = 2019,
+			        TREATAS ( _months, dim_date[month] )
+			    )
+		formatString: #,0
+		lineageTag: ecd2a449-0a16-4a4c-a38f-42e3db35248c
+
+	measure 'Recovery vs 2019 %' = DIVIDE ( [Arrivals], [Arrivals 2019] )
+		formatString: 0.0%
+		lineageTag: 99a25338-1459-40b5-9d24-c6e3b4582f01
+
+	measure 'Arrivals R12M' =
+			VAR _last = MAX ( dim_date[month_index] )
+			RETURN
+			    CALCULATE (
+			        [Arrivals],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month_index] > _last - 12,
+			        dim_date[month_index] <= _last
+			    )
+		formatString: #,0
+		lineageTag: e56bd6c6-c4d3-40ef-9927-af8bc7f9e43e
+
+	measure 'Share of Total %' =
+			DIVIDE (
+			    [Arrivals],
+			    CALCULATE ( [Arrivals], REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_entry_point ) )
+			)
+		formatString: 0.0%
+		lineageTag: f7f6b76b-0535-4294-a520-ce35b6a9f883
+
+	measure 'Share within Region %' =
+			DIVIDE (
+			    [Arrivals],
+			    CALCULATE ( [Arrivals], REMOVEFILTERS ( dim_country ), VALUES ( dim_country[region_es] ) )
+			)
+		formatString: 0.0%
+		lineageTag: 55e2d924-a369-4703-b093-6778fe5f46bb
+
+	measure 'Air Arrivals' = CALCULATE ( [Arrivals], dim_entry_point[mode] = "Aérea" )
+		formatString: #,0
+		lineageTag: 5b3d7be8-ff3d-4eb6-8df1-5dc38e886bb6
+
+	measure 'Land Arrivals' = CALCULATE ( [Arrivals], dim_entry_point[mode] = "Terrestre" )
+		formatString: #,0
+		lineageTag: dd554a1f-eabb-4694-a1b0-8dccee6f51df
+
+	measure 'LIR Share %' =
+			DIVIDE (
+			    CALCULATE ( [Arrivals], dim_entry_point[entry_point_code] = "LIR" ),
+			    CALCULATE ( [Arrivals], REMOVEFILTERS ( dim_entry_point ) )
+			)
+		formatString: 0.0%
+		lineageTag: 0af89b99-e3a0-4985-9a47-51213069eaba
+
+	measure 'High Season Share %' =
+			DIVIDE (
+			    CALCULATE ( [Arrivals], dim_date[season] = "Temporada alta" ),
+			    CALCULATE ( [Arrivals], REMOVEFILTERS ( dim_date[season] ) )
+			)
+		formatString: 0.0%
+		lineageTag: 78bb6c69-8163-4c92-9cc6-459494c4440b
+
+	measure 'Seasonality Index' =
+			VAR _monthAvg =
+			    AVERAGEX ( VALUES ( dim_date[year] ), [Arrivals] )
+			VAR _allMonthsAvg =
+			    CALCULATE (
+			        AVERAGEX ( SUMMARIZE ( dim_date, dim_date[year], dim_date[month] ), [Arrivals] ),
+			        REMOVEFILTERS ( dim_date[month], dim_date[month_name], dim_date[month_short] )
+			    )
+			RETURN
+			    DIVIDE ( _monthAvg, _allMonthsAvg ) * 100
+		formatString: 0
+		lineageTag: c78c016c-bf09-4eb5-852d-1c5319487097
+
+	measure 'Data Through' =
+			VAR _lastIdx = CALCULATE ( MAX ( dim_date[month_index] ), REMOVEFILTERS ( dim_date ) )
+			VAR _name    = LOOKUPVALUE ( dim_date[month_name], dim_date[month_index], _lastIdx )
+			VAR _year    = LOOKUPVALUE ( dim_date[year], dim_date[month_index], _lastIdx )
+			RETURN
+			    "Datos hasta " & LOWER ( _name ) & " " & _year
+		lineageTag: ebc6b674-59ca-4871-8088-536eb9210177
+
+	column Column
+		dataType: string
+		isHidden
+		lineageTag: 94517527-684a-411f-b563-a9078735eb8a
+		summarizeBy: none
+		sourceColumn: Column
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Column = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

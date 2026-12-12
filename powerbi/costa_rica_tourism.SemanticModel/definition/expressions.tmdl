@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\IGaming\Documents\costa-rica-tourism-analytics\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3f527101-58a5-4df3-9b04-fa3b6be18983
+
+	annotation PBI_ResultType = Text
+

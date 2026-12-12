@@ -1,10 +1,10 @@
-# Costa Rica Tourism Analytics: from government PDFs to a Power BI model
+# Costa Rica Tourism Analytics: from government PDFs to a Power BI dashboard
 
-End-to-end data project on **international tourist arrivals to Costa Rica, January 2017 to October 2026**. The official numbers are only published as PDF reports by the Costa Rican Tourism Board (ICT). This project extracts them with Python, validates every value against the totals printed in the reports, models them as a star schema in SQL, and serves them to Power BI.
+End-to-end data project on **international tourist arrivals to Costa Rica, January 2017 to October 2026**. The official numbers are only published as PDF reports by the Costa Rican Tourism Board (ICT). This project extracts them with Python, validates every value against the totals printed in the reports, models them as a star schema in SQL, and serves them to a three-page Power BI dashboard.
 
 **Stack:** Python (pdfplumber, pandas, matplotlib, pytest) · SQL (SQLite) · Power Query (M) · DAX · Power BI
 
-![Air vs land arrivals](docs/images/air_vs_land.png)
+![Power BI dashboard: summary page](docs/images/dashboard_resumen.png)
 
 ## Key findings
 
@@ -14,6 +14,10 @@ End-to-end data project on **international tourist arrivals to Costa Rica, Janua
 - **2026 is growing again.** January-October 2026 is up 4.5% on the same months of 2025, but still 4.4% below the same months of 2019.
 - **Strong seasonality.** March is the peak month (index 132, where an average month = 100) and September is the low point (58). Canadians are the most seasonal market: 68% of their 2025 arrivals fell in the December-April high season.
 - **Europe came back unevenly.** The United Kingdom and Germany were back at 2019 levels by spring 2022. Spain (-17%) and France (-7%) were still below 2019 in 2025.
+
+Charts made with Python (`analysis/make_charts.py`):
+
+![Air vs land arrivals](docs/images/air_vs_land.png)
 
 | Guanacaste's airport share | Top markets, 2025 vs 2019 |
 |---|---|
@@ -92,14 +96,32 @@ erDiagram
 
 **Grain:** month × country of residence × entry point (27,496 rows, 24.9 M arrivals). Entry points are built so that they always add up to the official total. `OTHER_AIR` (Tobías Bolaños and Limón airports) is air minus SJO minus LIR, and `SEA` is all minus air minus land. Both derivations are verified against the published tables where those exist.
 
-## Power BI
+## Power BI dashboard
 
-The `powerbi/` folder has everything needed to build the report on top of the CSV model:
+The report is saved as a Power BI project (`.pbip`): the semantic model is in TMDL and the report in PBIR, so every table, relationship, DAX measure and visual is a readable text file under version control. A PDF export is in [`docs/costa_rica_tourism_dashboard.pdf`](docs/costa_rica_tourism_dashboard.pdf).
 
-- `power_query.m`: typed loading of the four tables from a `DataFolder` parameter.
-- `measures.dax`: 14 measures, including year-over-year on matching months, recovery against the same months of 2019, a rolling 12-month total, region and market shares, the LIR share, the high-season share and a seasonality index. The date table is monthly, so the measures use `month_index` instead of the daily time-intelligence functions.
-- `theme.json`: report theme.
-- `GUIA_POWER_BI.md`: step-by-step build guide (Spanish), with the values each card should show.
+| Page | What it answers |
+|---|---|
+| **Resumen** | How many tourists arrived, how that compares with the previous year and with 2019, and how air, land and sea arrivals moved month by month. |
+| **Mercados** | Which countries the tourists come from, the top 10 markets, and how far each region has recovered against the same months of 2019. |
+| **Temporada y puntos de entrada** | Which months are high and low season, how the weight of each airport and border changed, and which markets travel most in the December-April high season. |
+
+| Markets | Season and entry points |
+|---|---|
+| ![Markets page](docs/images/dashboard_mercados.png) | ![Season page](docs/images/dashboard_temporada.png) |
+
+**Model:** one fact table (`fact_arrivals`) and three dimensions (`dim_date`, `dim_country`, `dim_entry_point`), loaded from the CSVs in `data/processed/` through Power Query with a `DataFolder` parameter. A `_Measures` table holds 14 DAX measures: year-over-year on matching months, recovery against the same months of 2019, a rolling 12-month total, region and market shares, the LIR share, the high-season share and a seasonality index. The date table is monthly, so the measures use `month_index` instead of the daily time-intelligence functions.
+
+**Checked against the source:** with the year slicer on 2025 the cards show 2,943,991 arrivals, +0.8% year over year, 93.8% of 2019 and a 30.7% LIR share, the same values the SQL queries and the ICT yearbook give.
+
+### Open it
+
+1. Install [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (Windows, free).
+2. Clone the repository and open `powerbi/costa_rica_tourism.pbip`.
+3. Go to **Transform data → Edit parameters** and set `DataFolder` to the full path of your `data/processed/` folder, ending in `\`.
+4. Click **Refresh**.
+
+Other files in `powerbi/`: `power_query.m` and `measures.dax` (the same M and DAX as plain text), `theme.json` (report theme) and `GUIA_POWER_BI.md` (step-by-step guide in Spanish to rebuild the report by hand).
 
 ## Repository structure
 
@@ -112,9 +134,10 @@ data/
 etl/              extract, validate, transform, load
 sql/              01_schema.sql, 02_analysis.sql (8 business questions)
 analysis/         make_charts.py
-powerbi/          Power Query, DAX, theme and build guide
+powerbi/          Power BI project (.pbip), Power Query, DAX, theme, build guide
 tests/            pytest unit tests
-docs/images/      charts
+docs/images/      charts and dashboard screenshots
+docs/             dashboard PDF export
 ```
 
 ## Source

@@ -1,0 +1,54 @@
+table fact_arrivals
+	lineageTag: dd008dc1-ba9c-4002-8024-69d1a16d056a
+
+	column date_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a66fe51e-82ba-4d87-8494-388ad6a93ba2
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 01fabebf-c29d-4c28-9225-bd60aae5e5ff
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column entry_point_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 896ea5e2-c506-42b4-bc0b-ebbdf36c6a04
+		summarizeBy: none
+		sourceColumn: entry_point_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrivals
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5a495bc1-a08a-4d10-b38d-bad1de278c7c
+		summarizeBy: sum
+		sourceColumn: arrivals
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_arrivals = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_arrivals.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date_id", Int64.Type}, {"country_id", Int64.Type}, {"entry_point_id", Int64.Type}, {"arrivals", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

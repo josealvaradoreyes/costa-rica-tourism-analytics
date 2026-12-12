@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "2f8a31d0a3d1e511a153",
+  "displayName": "Temporada y puntos de entrada",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "f98aabc2aa4b2e906fe9",
+      "target": "c2ba37779f0e3083aa09",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f98aabc2aa4b2e906fe9",
+      "target": "fbda151bf798a383e10f",
+      "type": "NoFilter"
+    }
+  ]
+}
